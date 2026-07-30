@@ -1,0 +1,40 @@
+@model PerfInsight.Data.Models.tblKPI
+@{
+    ViewData["Title"] = SharedResource.KPIDetails;
+}
+
+<div class="dash-header">
+    <h1 class="dash-title">@SharedResource.KPIDetails</h1>
+    <a asp-action="Index" class="btn btn-sm btn-outline-light">@SharedResource.BackToList</a>
+</div>
+
+<div class="card-custom">
+    <dl class="row mb-0">
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Title</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Title</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Description</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Description</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Weight</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Weight%</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Priority</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Priority?.PriorityName</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Status</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Status?.StatusName</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Deadline</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Deadline.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.EvaluationPeriod</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.EvaluationPeriod?.Title</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Competency</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Competency?.Name</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Priority</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Priority?.PriorityName</dd>
+    </dl>
+</div>

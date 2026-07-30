@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="960" height="960" viewBox="0 0 960 960"
+     role="img" aria-labelledby="t d">
+  <title id="t">PerfInsight — stacked logo lockup</title>
+  <desc id="d">Centered brand mark: PerfInsight insight-aperture icon above the wordmark PerfInsight. Direction-neutral — works for both LTR and RTL contexts.</desc>
+
+  <defs>
+    <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="indigoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ========== ICON (centered, 440x440) ========== -->
+  <g transform="translate(260 80)">
+    <rect x="16" y="16" width="408" height="408" rx="96" fill="#0F1620"/>
+    <g transform="translate(220 220)">
+      <circle r="126" fill="none" stroke="#243040" stroke-width="17"/>
+      <circle r="126" fill="none" stroke="url(#arcGrad)" stroke-width="17" stroke-linecap="round"
+              stroke-dasharray="570.2 791.7" transform="rotate(-90)"/>
+      <circle r="73" fill="none" stroke="url(#indigoGrad)" stroke-width="13.6"/>
+      <path d="M 0 -73 A 73 73 0 0 1 73 0 L 0 0 Z" fill="#0F1620"/>
+      <circle r="37" fill="#0F1620"/>
+      <circle r="37" fill="none" stroke="#818CF8" stroke-width="4.2" opacity="0.55"/>
+    </g>
+    <g transform="translate(352 352)" stroke="#38BDF8" stroke-width="11.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M -22 18.5 L 5 -5 L 34 -23"/>
+      <path d="M 15 -28 L 37 -25 L 34 -3"/>
+    </g>
+  </g>
+
+  <!-- ========== WORDMARK (centered) ========== -->
+  <g transform="translate(480 690)" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+     text-rendering="geometricPrecision">
+    <text x="0" y="0" font-size="118" font-weight="800" letter-spacing="-3.6"
+          text-anchor="middle" fill="#1A2233">Perf<tspan fill="#4F46E5">Insight</tspan></text>
+    <text x="0" y="58" font-size="27" font-weight="600" letter-spacing="1.2"
+          text-anchor="middle" fill="#4B5A72">Performance, proven.</text>
+  </g>
+</svg>

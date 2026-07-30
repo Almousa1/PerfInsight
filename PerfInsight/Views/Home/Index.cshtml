@@ -1,0 +1,346 @@
+@{
+    ViewData["Title"] = SharedResource.Home;
+    Layout = "/Views/Shared/_LayoutLanding.cshtml";
+}
+
+<!-- NAVBAR -->
+<nav class="lp-nav">
+    <div class="nav-container">
+        <a href="#" class="nav-brand">
+            <img src="~/images/logo/icon.svg" width="32" height="32" alt="PerfInsight logo" style="border-radius:8px;">
+            <span>PerfInsight</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">@SharedResource.Manage</a></li>
+            <li><a href="#how-it-works">@SharedResource.Description</a></li>
+            <li><a href="#stats">@SharedResource.Score</a></li>
+            <li><a href="#testimonials">@SharedResource.Employees</a></li>
+        </ul>
+        <div class="nav-actions">
+            <form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                @{
+                    var isRtl = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+                }
+                <button type="submit" name="culture" value="@(isRtl ? "en" : "ar")" class="btn-lp-outline">
+                    <i class="bi bi-globe"></i> @(isRtl ? "English" : "العربية")
+                </button>
+            </form>
+            <a asp-area="Auth" asp-controller="Login" asp-action="Index" class="btn-lp-outline">@SharedResource.Login</a>
+            <a asp-area="Auth" asp-controller="SignUp" asp-action="Index" class="btn-lp-primary">@SharedResource.Register</a>
+        </div>
+        <button class="lp-mobile-menu"><i class="bi bi-list"></i></button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="lp-hero" id="hero">
+    <div class="lp-hero-content">
+        <div class="lp-hero-text fade-up">
+            <div class="lp-hero-badge">
+                <span class="lp-hero-badge-dot"></span>
+                @SharedResource.EmpPerfEval
+            </div>
+            <h1 class="lp-hero-title">
+                @SharedResource.Dashboard<br>
+                <span class="gradient-text">@SharedResource.EvaluationPeriods</span>
+            </h1>
+            <p class="lp-hero-desc">
+                @SharedResource.EmpPerfEval - @SharedResource.KPIs @SharedResource.Completed @SharedResource.InProgress
+            </p>
+            <div class="lp-hero-actions">
+                <a asp-area="Auth" asp-controller="Login" asp-action="Index" class="btn-hero-primary">
+                    <i class="bi bi-box-arrow-in-right"></i> @SharedResource.Login
+                </a>
+                <a asp-area="Auth" asp-controller="SignUp" asp-action="Index" class="btn-hero-secondary">
+                    <i class="bi bi-person-plus"></i> @SharedResource.Register
+                </a>
+            </div>
+            <div class="lp-hero-stats">
+                <div>
+                    <div class="lp-hero-stat-value" data-count="500">0</div>
+                    <div class="lp-hero-stat-label">@SharedResource.Employees</div>
+                </div>
+                <div>
+                    <div class="lp-hero-stat-value" data-count="50">0</div>
+                    <div class="lp-hero-stat-label">@SharedResource.Organizations</div>
+                </div>
+                <div>
+                    <div class="lp-hero-stat-value" data-count="1200">0</div>
+                    <div class="lp-hero-stat-label">@SharedResource.KPIs</div>
+                </div>
+            </div>
+        </div>
+        <div class="lp-hero-visual fade-up">
+            <div class="lp-hero-card">
+                <div class="lp-float-card lp-float-card-1">
+                    <div style="color: var(--lp-primary); font-weight: 800; font-size: 1.2rem;">+24%</div>
+                    <div style="color: var(--lp-text-muted); font-size: 0.75rem;">@SharedResource.Completed</div>
+                </div>
+                <div class="lp-float-card lp-float-card-2">
+                    <div style="color: var(--lp-secondary); font-weight: 800; font-size: 1.2rem;">156</div>
+                    <div style="color: var(--lp-text-muted); font-size: 0.75rem;">@SharedResource.Employees</div>
+                </div>
+                <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 700;">@SharedResource.Dashboard</span>
+                    <span style="background: var(--lp-primary-glow); color: var(--lp-primary); padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600;">@SharedResource.Active</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <div style="flex: 1; height: 8px; border-radius: 4px; background: var(--lp-primary);"></div>
+                    <div style="flex: 1; height: 8px; border-radius: 4px; background: var(--lp-secondary);"></div>
+                    <div style="flex: 1; height: 8px; border-radius: 4px; background: var(--lp-accent);"></div>
+                    <div style="flex: 0.5; height: 8px; border-radius: 4px; background: var(--lp-border);"></div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="background: var(--lp-bg-deep); border-radius: 10px; padding: 1rem; text-align: center;">
+                        <div style="color: var(--lp-primary); font-weight: 800; font-size: 1.5rem;">87%</div>
+                        <div style="color: var(--lp-text-muted); font-size: 0.75rem;">@SharedResource.Score</div>
+                    </div>
+                    <div style="background: var(--lp-bg-deep); border-radius: 10px; padding: 1rem; text-align: center;">
+                        <div style="color: var(--lp-secondary); font-weight: 800; font-size: 1.5rem;">92%</div>
+                        <div style="color: var(--lp-text-muted); font-size: 0.75rem;">@SharedResource.Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="lp-section" id="features">
+    <div class="lp-container">
+        <div class="lp-section-header fade-up">
+            <span class="lp-section-label">@SharedResource.Manage</span>
+            <h2 class="lp-section-title">@SharedResource.KPIs @SharedResource.Dashboard</h2>
+            <p class="lp-section-desc">@SharedResource.EmpPerfEval</p>
+        </div>
+        <div class="lp-features-grid">
+            <div class="lp-feature-card fade-up">
+                <div class="lp-feature-icon green"><i class="bi bi-graph-up-arrow"></i></div>
+                <h3 class="lp-feature-title">@SharedResource.MyPerformance</h3>
+                <p class="lp-feature-desc">@SharedResource.EvaluationPeriods @SharedResource.KPIs @SharedResource.Completed</p>
+            </div>
+            <div class="lp-feature-card fade-up">
+                <div class="lp-feature-icon purple"><i class="bi bi-cpu"></i></div>
+                <h3 class="lp-feature-title">@SharedResource.KPIs</h3>
+                <p class="lp-feature-desc">@SharedResource.EvaluationPeriods @SharedResource.InProgress @SharedResource.Completed</p>
+            </div>
+            <div class="lp-feature-card fade-up">
+                <div class="lp-feature-icon pink"><i class="bi bi-shield-check"></i></div>
+                <h3 class="lp-feature-title">@SharedResource.Approved</h3>
+                <p class="lp-feature-desc">@SharedResource.Employees @SharedResource.Completed @SharedResource.Score</p>
+            </div>
+            <div class="lp-feature-card fade-up">
+                <div class="lp-feature-icon orange"><i class="bi bi-lightning-charge"></i></div>
+                <h3 class="lp-feature-title">@SharedResource.InProgress</h3>
+                <p class="lp-feature-desc">@SharedResource.EvaluationPeriods @SharedResource.KPIs @SharedResource.Active</p>
+            </div>
+            <div class="lp-feature-card fade-up">
+                <div class="lp-feature-icon blue"><i class="bi bi-file-earmark-text"></i></div>
+                <h3 class="lp-feature-title">@SharedResource.Details</h3>
+                <p class="lp-feature-desc">@SharedResource.Employees @SharedResource.KPIs @SharedResource.Score</p>
+            </div>
+            <div class="lp-feature-card fade-up">
+                <div class="lp-feature-icon teal"><i class="bi bi-predictive"></i></div>
+                <h3 class="lp-feature-title">@SharedResource.Status</h3>
+                <p class="lp-feature-desc">@SharedResource.EvaluationPeriods @SharedResource.Completed @SharedResource.InProgress</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="lp-section lp-section-alt" id="how-it-works">
+    <div class="lp-container">
+        <div class="lp-section-header fade-up">
+            <span class="lp-section-label">@SharedResource.Description</span>
+            <h2 class="lp-section-title">@SharedResource.Manage @SharedResource.KPIs</h2>
+            <p class="lp-section-desc">@SharedResource.EmpPerfEval</p>
+        </div>
+        <div class="lp-steps-grid">
+            <div class="lp-step-card fade-up">
+                <div class="lp-step-number">1</div>
+                <h3 class="lp-step-title">@SharedResource.Employees</h3>
+                <p class="lp-step-desc">@SharedResource.EvaluationPeriods @SharedResource.KPIs @SharedResource.Active</p>
+            </div>
+            <div class="lp-step-card fade-up">
+                <div class="lp-step-number">2</div>
+                <h3 class="lp-step-title">@SharedResource.KPIs</h3>
+                <p class="lp-step-desc">@SharedResource.InProgress @SharedResource.Completed @SharedResource.Score</p>
+            </div>
+            <div class="lp-step-card fade-up">
+                <div class="lp-step-number">3</div>
+                <h3 class="lp-step-title">@SharedResource.MyPerformance</h3>
+                <p class="lp-step-desc">@SharedResource.EvaluationPeriods @SharedResource.Completed @SharedResource.Active</p>
+            </div>
+            <div class="lp-step-card fade-up">
+                <div class="lp-step-number">4</div>
+                <h3 class="lp-step-title">@SharedResource.Completed</h3>
+                <p class="lp-step-desc">@SharedResource.Score @SharedResource.Details @SharedResource.Employees</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="lp-section" id="stats">
+    <div class="lp-container">
+        <div class="lp-section-header fade-up">
+            <span class="lp-section-label">@SharedResource.Score</span>
+            <h2 class="lp-section-title">@SharedResource.Dashboard @SharedResource.Employees</h2>
+        </div>
+        <div class="lp-stats-grid">
+            <div class="lp-stat-card fade-up">
+                <div class="lp-stat-value" data-count="500">0</div>
+                <div class="lp-stat-label">@SharedResource.Employees</div>
+            </div>
+            <div class="lp-stat-card fade-up">
+                <div class="lp-stat-value" data-count="50">0</div>
+                <div class="lp-stat-label">@SharedResource.Organizations</div>
+            </div>
+            <div class="lp-stat-card fade-up">
+                <div class="lp-stat-value" data-count="1200">0</div>
+                <div class="lp-stat-label">@SharedResource.KPIs</div>
+            </div>
+            <div class="lp-stat-card fade-up">
+                <div class="lp-stat-value" data-count="95">0</div>
+                <div class="lp-stat-label">@SharedResource.Completed %</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="lp-section lp-section-alt" id="testimonials">
+    <div class="lp-container">
+        <div class="lp-section-header fade-up">
+            <span class="lp-section-label">@SharedResource.Employees</span>
+            <h2 class="lp-section-title">@SharedResource.Employees @SharedResource.Dashboard</h2>
+        </div>
+        <div class="lp-testimonials-grid">
+            <div class="lp-testimonial-card fade-up">
+                <p class="lp-testimonial-quote">"@SharedResource.EvaluationPeriods @SharedResource.KPIs @SharedResource.Completed @SharedResource.InProgress"</p>
+                <div class="lp-testimonial-author">
+                    <div class="lp-testimonial-avatar">أ</div>
+                    <div>
+                        <div class="lp-testimonial-name">أحمد محمد</div>
+                        <div class="lp-testimonial-role">@SharedResource.Manage @SharedResource.Organizations</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lp-testimonial-card fade-up">
+                <p class="lp-testimonial-quote">"@SharedResource.Employees @SharedResource.KPIs @SharedResource.Score @SharedResource.Completed"</p>
+                <div class="lp-testimonial-author">
+                    <div class="lp-testimonial-avatar">س</div>
+                    <div>
+                        <div class="lp-testimonial-name">سارة علي</div>
+                        <div class="lp-testimonial-role">@SharedResource.Employees @SharedResource.Manage</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lp-testimonial-card fade-up">
+                <p class="lp-testimonial-quote">"@SharedResource.MyPerformance @SharedResource.EvaluationPeriods @SharedResource.InProgress @SharedResource.Completed"</p>
+                <div class="lp-testimonial-author">
+                    <div class="lp-testimonial-avatar">م</div>
+                    <div>
+                        <div class="lp-testimonial-name">محمد خالد</div>
+                        <div class="lp-testimonial-role">@SharedResource.Dashboard @SharedResource.Manage</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="lp-cta" id="cta">
+    <div class="lp-cta-card fade-up">
+        <h2 class="lp-cta-title">@SharedResource.Dashboard @SharedResource.EmpPerfEval</h2>
+        <p class="lp-cta-desc">@SharedResource.EvaluationPeriods @SharedResource.KPIs @SharedResource.Completed</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a asp-area="Auth" asp-controller="Login" asp-action="Index" class="btn-hero-primary">
+                <i class="bi bi-box-arrow-in-right"></i> @SharedResource.Login
+            </a>
+            <a asp-area="Auth" asp-controller="SignUp" asp-action="Index" class="btn-hero-secondary">
+                <i class="bi bi-person-plus"></i> @SharedResource.Register
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="lp-footer">
+    <div class="lp-footer-grid">
+        <div>
+            <a href="#" class="nav-brand" style="margin-bottom: 1rem; display: inline-flex;">
+                <img src="~/images/logo/icon.svg" width="32" height="32" alt="PerfInsight logo" style="border-radius:8px;">
+                <span>PerfInsight</span>
+            </a>
+            <p class="lp-footer-brand-desc">@SharedResource.EmpPerfEval - @SharedResource.Dashboard @SharedResource.KPIs</p>
+        </div>
+        <div>
+            <h4 class="lp-footer-col-title">@SharedResource.Manage</h4>
+            <ul class="lp-footer-links">
+                <li><a href="#features">@SharedResource.KPIs</a></li>
+                <li><a href="#how-it-works">@SharedResource.Description</a></li>
+                <li><a href="#stats">@SharedResource.Score</a></li>
+                <li><a href="#testimonials">@SharedResource.Employees</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="lp-footer-col-title">@SharedResource.Dashboard</h4>
+            <ul class="lp-footer-links">
+                <li><a asp-area="Auth" asp-controller="Login" asp-action="Index">@SharedResource.Login</a></li>
+                <li><a asp-area="Auth" asp-controller="SignUp" asp-action="Index">@SharedResource.Register</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="lp-footer-col-title">@SharedResource.Employees</h4>
+            <ul class="lp-footer-links">
+                <li>
+                    <a href="mailto:abdullah.a.hussain.a@gmail.com" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                        <i class="bi bi-envelope"></i> abdullah.a.hussain.a@gmail.com
+                    </a>
+                </li>
+                <li>
+                    <a href="tel:+0557869733" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                        <i class="bi bi-telephone"></i> 0557869733
+                    </a>
+                </li>
+                <li>
+                    <a href="https://a-almousa2.vercel.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                        <i class="bi bi-globe2"></i> Portfolio
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- Developer credit line -->
+    <div class="lp-footer-bottom" style="justify-content:center;gap:1rem;border-top:none;padding-top:0;padding-bottom:1.5rem;">
+        <span style="font-size:0.8rem;color:var(--lp-text-muted);">
+            Designed &amp; built by
+            <a href="https://a-almousa2.vercel.app" target="_blank" rel="noopener"
+               style="font-weight:700;color:var(--lp-primary);text-decoration:none;">
+                Abdullah Almousa
+            </a>
+        </span>
+    </div>
+    <div class="lp-footer-bottom">
+        <span class="lp-footer-copy">&copy; 2026 PerfInsight. @SharedResource.AllRightsReserved</span>
+        <div class="lp-footer-socials">
+            <a href="https://github.com/Almousa1" target="_blank" rel="noopener" class="lp-footer-social-link" title="GitHub" aria-label="GitHub">
+                <i class="bi bi-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/abdullah-a-almousa" target="_blank" rel="noopener" class="lp-footer-social-link" title="LinkedIn" aria-label="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="mailto:abdullah.a.hussain.a@gmail.com" class="lp-footer-social-link" title="Email" aria-label="Email">
+                <i class="bi bi-envelope"></i>
+            </a>
+            <a href="https://a-almousa2.vercel.app" target="_blank" rel="noopener" class="lp-footer-social-link" title="Portfolio" aria-label="Portfolio">
+                <i class="bi bi-globe2"></i>
+            </a>
+        </div>
+    </div>
+</footer>

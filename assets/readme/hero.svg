@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="340" viewBox="0 0 1200 340"
+     role="img" aria-labelledby="title desc">
+  <title id="title">PerfInsight — Employee Performance Management Platform</title>
+  <desc id="desc">PerfInsight is a bilingual, dual-theme .NET 8 platform for KPI tracking, competency assessment, and evidence-based performance reviews. Hero shows the project name with an admin dashboard proof of four KPI stat tiles.</desc>
+
+  <defs>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="arcClip">
+      <rect x="0" y="0" width="1200" height="340"/>
+    </clipPath>
+  </defs>
+
+  <!-- Self-contained dark surface so the hero reads on both GitHub light & dark -->
+  <rect width="1200" height="340" rx="26" fill="#0f1620"/>
+
+  <!-- Faint grid motif in the far background — measured, analytic, not decorative -->
+  <g opacity="0.05" stroke="#e8edf4" stroke-width="1">
+    <line x1="0" y1="85"  x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="300" y1="0" x2="300" y2="340"/>
+    <line x1="600" y1="0" x2="600" y2="340"/>
+    <line x1="900" y1="0" x2="900" y2="340"/>
+  </g>
+
+  <!-- ============ LEFT: title block ============ -->
+  <g transform="translate(56 44)">
+
+    <!-- Eyebrow category -->
+    <g transform="translate(0 8)">
+      <rect x="0" y="0" width="6" height="20" rx="3" fill="#818cf8"/>
+      <text x="18" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="17" font-weight="700" letter-spacing="3"
+            fill="#a3b2c7" text-rendering="geometricPrecision">
+        EMPLOYEE PERFORMANCE PLATFORM
+      </text>
+    </g>
+
+    <!-- Project name -->
+    <text x="0" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="72" font-weight="800" letter-spacing="-2"
+          fill="url(#titleGrad)" text-rendering="geometricPrecision">PerfInsight</text>
+
+    <!-- Plain-language promise -->
+    <text x="0" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="23" font-weight="500" fill="#e8edf4" text-rendering="geometricPrecision">
+      Bilingual, dual-theme platform for KPI tracking,
+    </text>
+    <text x="0" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          font-size="23" font-weight="500" fill="#e8edf4" text-rendering="geometricPrecision">
+      competency assessment &amp; evidence-based reviews.
+    </text>
+
+    <!-- Metadata chips -->
+    <g transform="translate(0 206)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+       font-size="15" font-weight="600" text-rendering="geometricPrecision">
+      <!-- .NET 8 -->
+      <g>
+        <rect x="0" y="0" width="78" height="30" rx="15" fill="#1a2430" stroke="#2a3648"/>
+        <text x="39" y="20" text-anchor="middle" fill="#a3b2c7">.NET 8</text>
+      </g>
+      <!-- ASP.NET Core MVC -->
+      <g transform="translate(90 0)">
+        <rect x="0" y="0" width="158" height="30" rx="15" fill="#1a2430" stroke="#2a3648"/>
+        <text x="79" y="20" text-anchor="middle" fill="#a3b2c7">ASP.NET Core MVC</text>
+      </g>
+      <!-- EF Core -->
+      <g transform="translate(260 0)">
+        <rect x="0" y="0" width="92" height="30" rx="15" fill="#1a2430" stroke="#2a3648"/>
+        <text x="46" y="20" text-anchor="middle" fill="#a3b2c7">EF Core</text>
+      </g>
+      <!-- SignalR -->
+      <g transform="translate(364 0)">
+        <rect x="0" y="0" width="92" height="30" rx="15" fill="#1a2430" stroke="#2a3648"/>
+        <text x="46" y="20" text-anchor="middle" fill="#a3b2c7">SignalR</text>
+      </g>
+      <!-- AR / EN -->
+      <g transform="translate(468 0)">
+        <rect x="0" y="0" width="92" height="30" rx="15" fill="#1a2430" stroke="#2a3648"/>
+        <text x="46" y="20" text-anchor="middle" fill="#a3b2c7">AR · EN</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ RIGHT: dashboard proof panel ============ -->
+  <g transform="translate(680 44)">
+    <!-- Panel -->
+    <rect x="0" y="0" width="464" height="252" rx="18" fill="#1a2430" stroke="#2a3648"/>
+
+    <!-- Panel header -->
+    <g transform="translate(20 24)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+       text-rendering="geometricPrecision">
+      <circle cx="7" cy="7" r="6" fill="#34d399"/>
+      <text x="22" y="12" font-size="16" font-weight="700" fill="#e8edf4">Admin Dashboard</text>
+      <text x="424" y="12" text-anchor="end" font-size="13" font-weight="600" fill="#6b7d94"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Q1 · 2026</text>
+      <line x1="0" y1="26" x2="424" y2="26" stroke="#2a3648"/>
+    </g>
+
+    <!-- 2x2 stat tiles -->
+    <g transform="translate(16 60)">
+      <!-- tile width = (432-12)/2 = 210, height = (176-12)/2 = 82 -->
+      <!-- T1: Employees -->
+      <g>
+        <rect x="0" y="0" width="210" height="82" rx="12" fill="#0f1620" stroke="#2a3648"/>
+        <rect x="14" y="16" width="36" height="36" rx="10" fill="rgba(129,140,248,0.12)"/>
+        <!-- people glyph -->
+        <g transform="translate(32 34)" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="0" cy="-6" r="4"/>
+          <path d="M -7 8 a7 7 0 0 1 14 0"/>
+          <circle cx="6" cy="-5" r="3"/>
+        </g>
+        <text x="60" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="30" font-weight="800" fill="#e8edf4" text-rendering="geometricPrecision">248</text>
+        <text x="60" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="14" font-weight="600" fill="#a3b2c7" text-rendering="geometricPrecision">Employees</text>
+      </g>
+
+      <!-- T2: Organizations -->
+      <g transform="translate(222 0)">
+        <rect x="0" y="0" width="210" height="82" rx="12" fill="#0f1620" stroke="#2a3648"/>
+        <rect x="14" y="16" width="36" height="36" rx="10" fill="rgba(56,189,248,0.12)"/>
+        <!-- building glyph -->
+        <g transform="translate(32 34)" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round">
+          <rect x="-9" y="-10" width="14" height="18" rx="1"/>
+          <rect x="-6" y="-7" width="3" height="3"/><rect x="-1" y="-7" width="3" height="3"/>
+          <rect x="-6" y="-2" width="3" height="3"/><rect x="-1" y="-2" width="3" height="3"/>
+        </g>
+        <text x="60" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="30" font-weight="800" fill="#e8edf4" text-rendering="geometricPrecision">12</text>
+        <text x="60" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="14" font-weight="600" fill="#a3b2c7" text-rendering="geometricPrecision">Organizations</text>
+      </g>
+
+      <!-- T3: Active KPIs -->
+      <g transform="translate(0 94)">
+        <rect x="0" y="0" width="210" height="82" rx="12" fill="#0f1620" stroke="#2a3648"/>
+        <rect x="14" y="16" width="36" height="36" rx="10" fill="rgba(251,191,36,0.12)"/>
+        <!-- target glyph -->
+        <g transform="translate(32 34)" fill="none" stroke="#fbbf24" stroke-width="2">
+          <circle cx="0" cy="0" r="9"/><circle cx="0" cy="0" r="4.5"/><circle cx="0" cy="0" r="1.4" fill="#fbbf24" stroke="none"/>
+        </g>
+        <text x="60" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="30" font-weight="800" fill="#e8edf4" text-rendering="geometricPrecision">86</text>
+        <text x="60" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="14" font-weight="600" fill="#a3b2c7" text-rendering="geometricPrecision">Active KPIs</text>
+      </g>
+
+      <!-- T4: Completion with progress ring -->
+      <g transform="translate(222 94)">
+        <rect x="0" y="0" width="210" height="82" rx="12" fill="#0f1620" stroke="#2a3648"/>
+        <!-- progress ring: r=28, center (156,41) -->
+        <g transform="translate(156 41)">
+          <circle cx="0" cy="0" r="28" fill="none" stroke="#2a3648" stroke-width="6"/>
+          <!-- 64% arc: circumference = 2*pi*28 ≈ 175.93; dash 64% = 112.6, gap 175.93 -->
+          <circle cx="0" cy="0" r="28" fill="none" stroke="#34d399" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="112.6 175.93"
+                  transform="rotate(-90)"/>
+          <text x="0" y="6" text-anchor="middle"
+                font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+                font-size="17" font-weight="800" fill="#e8edf4" text-rendering="geometricPrecision">64%</text>
+        </g>
+        <text x="18" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="22" font-weight="800" fill="#34d399" text-rendering="geometricPrecision">+</text>
+        <text x="18" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="14" font-weight="600" fill="#a3b2c7" text-rendering="geometricPrecision">KPIs done</text>
+      </g>
+    </g>
+  </g>
+</svg>

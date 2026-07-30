@@ -1,0 +1,75 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        function cssVar(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        var swalTheme = {
+            confirmButtonColor: cssVar('--primary') || '#818cf8',
+            background: cssVar('--bg-surface') || '#1a2430',
+            color: cssVar('--text-primary') || '#e8edf4'
+        };
+
+        @if (TempData["SwalCode"] != null)
+        {
+            var swalCode = TempData["SwalCode"].ToString();
+            switch (swalCode)
+            {
+                case "Denied":
+                    <text>
+                    Swal.fire({
+                        icon: 'error',
+                        title: '@SharedResource.AccessDenied',
+                        text: '@SharedResource.AccessDeniedText',
+                        confirmButtonColor: swalTheme.confirmButtonColor,
+                        background: swalTheme.background,
+                        color: swalTheme.color
+                    });
+                    </text>
+                    break;
+
+                case "AlreadyLoggedIn":
+                    <text>
+                    Swal.fire({
+                        icon: 'info',
+                        title: '@SharedResource.AlreadyLoggedIn',
+                        text: '@SharedResource.AlreadyLoggedInText',
+                        confirmButtonColor: swalTheme.confirmButtonColor,
+                        background: swalTheme.background,
+                        color: swalTheme.color
+                    });
+                    </text>
+                    break;
+
+                case "LoginRequired":
+                    <text>
+                    Swal.fire({
+                        icon: 'warning',
+                        title: '@SharedResource.LoginRequired',
+                        text: '@SharedResource.LoginRequiredText',
+                        confirmButtonColor: swalTheme.confirmButtonColor,
+                        background: swalTheme.background,
+                        color: swalTheme.color
+                    });
+                    </text>
+                    break;
+
+                case "LoggedOut":
+                    <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: '@SharedResource.LoggedOut',
+                        text: '@SharedResource.LoggedOutText',
+                        confirmButtonColor: swalTheme.confirmButtonColor,
+                        background: swalTheme.background,
+                        color: swalTheme.color
+                    });
+                    </text>
+                    break;
+            }
+        }
+    });
+</script>

@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = SharedResource.Profile;
+}
+
+<div class="dash-header">
+    <h1 class="dash-title">@SharedResource.Profile</h1>
+</div>
+
+<div class="card-custom">
+    <div class="p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+            <span style="color: var(--text-secondary);">@SharedResource.Name</span>
+            <span style="color: var(--text-primary); font-weight: 600;">@ViewBag.Name</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+            <span style="color: var(--text-secondary);">@SharedResource.Email</span>
+            <span style="color: var(--text-primary); font-weight: 600;">@ViewBag.Email</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+            <span style="color: var(--text-secondary);">@SharedResource.Role</span>
+            <span style="color: var(--primary); font-weight: 600;">@User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</span>
+        </div>
+    </div>
+</div>

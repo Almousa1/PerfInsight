@@ -1,0 +1,78 @@
+@model IEnumerable<PerfInsight.Business.ViewModels.OrganizationViewModel>
+@{
+    ViewData["Title"] = SharedResource.Organizations;
+}
+
+<div class="dash-header">
+    <h1 class="dash-title">@SharedResource.Organizations</h1>
+    <p class="dash-subtitle">@SharedResource.ManageAllOrganizations</p>
+</div>
+
+@if (TempData["ok"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["ok"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card-custom">
+    <table id="orgTable" class="table table-dark-custom table-hover w-100">
+        <thead>
+            <tr>
+                <th>@SharedResource.Name</th>
+                <th>@SharedResource.BusinessNumber</th>
+                <th>@SharedResource.Industry</th>
+                <th>@SharedResource.Approved</th>
+                <th>@SharedResource.Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var org in Model)
+            {
+                <tr>
+                    <td>@org.OrgName</td>
+                    <td>@org.BusinessNumber</td>
+                    <td>@org.Industry</td>
+                    <td>
+                        @if (org.Approved)
+                        {
+                            <span class="badge" style="background: var(--primary-soft); color: var(--primary);">@SharedResource.Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge" style="background: var(--primary-soft); color: var(--primary);">@SharedResource.No</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@org.guid" class="btn btn-sm" style="border-color: var(--primary); color: var(--primary);">
+                            <i class="bi bi-eye"></i> @SharedResource.Details
+                        </a>
+                        <a asp-action="ToggleActive" asp-route-id="@org.guid" class="btn btn-sm" style="border-color: var(--primary); color: var(--primary);">
+                            <i class="bi bi-toggle-on"></i> @SharedResource.Toggle
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@org.guid" class="btn btn-sm" style="border-color: var(--danger); color: var(--danger);"
+                           onclick="return confirm('@SharedResource.DeleteConfirm');">
+                            <i class="bi bi-trash"></i> @SharedResource.Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+<script>
+$(document).ready(function () {
+    $('#orgTable').DataTable({
+        pageLength: 10,
+        order: [[0, 'asc']],
+        language: {
+            search: "",
+            searchPlaceholder: "@SharedResource.SearchOrganizations"
+        }
+    });
+});
+</script>
+}

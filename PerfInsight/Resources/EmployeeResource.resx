@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="MyDashboard" xml:space="preserve"><value>My Dashboard</value></data>
+  <data name="MyKPIs" xml:space="preserve"><value>My KPIs</value></data>
+  <data name="MyPerformance" xml:space="preserve"><value>My Performance</value></data>
+  <data name="Skills" xml:space="preserve"><value>Skills</value></data>
+  <data name="Score" xml:space="preserve"><value>Score</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Submit" xml:space="preserve"><value>Submit</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+</root>

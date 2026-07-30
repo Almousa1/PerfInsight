@@ -1,0 +1,37 @@
+@model PerfInsight.Data.Models.tblEvaluationPeriod
+@{
+    ViewData["Title"] = SharedResource.EvaluationPeriodDetails;
+}
+
+<div class="dash-header">
+    <h1 class="dash-title">@SharedResource.EvaluationPeriodDetails</h1>
+    <a asp-action="Index" class="btn btn-sm btn-outline-light">@SharedResource.BackToList</a>
+</div>
+
+<div class="card-custom">
+    <dl class="row mb-0">
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Title</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Title</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Category</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.EvaluationCategory?.CategoryName</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.PostedDate</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.PostedAt.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.EndDate</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.EndDate?.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Deadline</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Deadline.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Status</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Status?.StatusName</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.KPICount</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@(Model.KPIs?.Count ?? 0)</dd>
+
+        <dt class="col-sm-3" style="color:var(--text-secondary);">@SharedResource.Organizations</dt>
+        <dd class="col-sm-9" style="color:var(--text-primary);">@Model.Organization?.OrgName</dd>
+    </dl>
+</div>

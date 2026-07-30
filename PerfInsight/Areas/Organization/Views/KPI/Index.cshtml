@@ -1,0 +1,41 @@
+@model IEnumerable<PerfInsight.Data.Models.tblKPI>
+@{
+    ViewData["Title"] = SharedResource.KPIs;
+}
+
+<div class="dash-header">
+    <h1 class="dash-title">@SharedResource.KeyPerformanceIndicators</h1>
+    <a asp-action="Create" class="btn btn-sm" style="background:var(--primary);color:var(--bg-primary);">@SharedResource.AddKPI</a>
+</div>
+
+<div class="card-custom">
+    <table class="table table-dark-custom table-hover">
+        <thead>
+            <tr>
+                <th>@SharedResource.Title</th>
+                <th>@SharedResource.Weight</th>
+                <th>@SharedResource.Priority</th>
+                <th>@SharedResource.Status</th>
+                <th>@SharedResource.Deadline</th>
+                <th>@SharedResource.Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Weight%</td>
+                    <td>@item.Priority?.PriorityName</td>
+                    <td>@item.Status?.StatusName</td>
+                    <td>@item.Deadline.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-light">@SharedResource.Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-light">@SharedResource.Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm" style="border-color: var(--danger); color: var(--danger);">@SharedResource.Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

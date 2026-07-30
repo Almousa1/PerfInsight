@@ -1,0 +1,4 @@
+/* Dark-mode overrides are now handled by theme.css
+   via [data-theme="dark"] on the root element.
+   This file is kept for backward compatibility but is no longer used.
+   Remove if not needed. */

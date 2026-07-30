@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1280" height="320" viewBox="0 0 1280 320"
+     role="img" aria-labelledby="t d">
+  <title id="t">PerfInsight — monochrome indigo lockup</title>
+  <desc id="d">Single-color indigo version of the horizontal PerfInsight lockup for stamps, footers and minimal contexts.</desc>
+
+  <!-- ICON (single indigo) -->
+  <g transform="translate(60 60)" fill="none" stroke="#4F46E5" stroke-width="14"
+     stroke-linecap="round" stroke-linejoin="round">
+    <rect x="16" y="16" width="168" height="168" rx="40" fill="none"/>
+    <g transform="translate(100 100)">
+      <circle r="52"/>
+      <circle r="30"/>
+      <path d="M -9 7.7 L 2.1 -2.1 L 14 -9.8"/>
+      <path d="M 6.3 -11.9 L 15.4 -10.5 L 14 -1.4"/>
+    </g>
+  </g>
+
+  <!-- WORDMARK -->
+  <g transform="translate(310 0)" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+     text-rendering="geometricPrecision">
+    <text x="0" y="200" font-size="128" font-weight="800" letter-spacing="-4" fill="#4F46E5">PerfInsight</text>
+  </g>
+</svg>

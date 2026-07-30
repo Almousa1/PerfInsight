@@ -1,0 +1,57 @@
+@model PerfInsight.Business.ViewModels.EmployeeViewModel
+@{
+    ViewData["Title"] = SharedResource.EmployeeDetails;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0" style="color: var(--text-primary);">@SharedResource.EmployeeDetails</h2>
+        <a asp-action="Index" class="btn" style="border-color: var(--border-color); color: var(--text-secondary);">@SharedResource.BackToList</a>
+    </div>
+
+    <div class="card-custom" style="background: var(--bg-surface); border-color: var(--border-color);">
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.EmployeeCode</label>
+                        <span class="fs-5" style="color: var(--text-primary);">@Model.EmployeeCode</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.Name</label>
+                        <span class="fs-5" style="color: var(--text-primary);">@Model.Name</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.NameArabic</label>
+                        <span class="fs-5" style="color: var(--text-primary);">@Model.NameAr</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.Phone</label>
+                        <span class="fs-5" style="color: var(--text-primary);">@Model.Phone</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.Department</label>
+                        <span class="fs-5" style="color: var(--text-primary);">@Model.DepartmentName</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.JobTitle</label>
+                        <span class="fs-5" style="color: var(--text-primary);">@Model.JobTitleName</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small d-block" style="color: var(--text-muted);">@SharedResource.Status</label>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge fs-6" style="background: var(--primary-soft); color: var(--primary);">@SharedResource.Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge fs-6" style="background: var(--bg-elevated); color: var(--text-muted);">@SharedResource.Inactive</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

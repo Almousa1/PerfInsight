@@ -1,0 +1,232 @@
+@using System.Globalization
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var dir = isRtl ? "rtl" : "ltr";
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+<!DOCTYPE html>
+<html dir="@dir" lang="@lang">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PerfInsight</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="icon" type="image/svg+xml" href="~/images/logo/favicon.svg" />
+
+    <link rel="stylesheet" href="~/css/theme.css" />
+    <link rel="stylesheet" href="~/css/components.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+        :root {
+            --lp-sidebar-width: 260px;
+            --lp-sidebar-collapsed: 72px;
+            --lp-header-height: 60px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { min-height: 100%; }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            letter-spacing: normal;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 { line-height: 1.3; font-weight: 700; }
+
+        a { color: var(--primary); text-decoration: none; transition: all 0.2s; }
+        a:hover { color: var(--primary-hover); opacity: 0.9; }
+
+        .navbar-auth {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-auth .navbar-brand {
+            font-weight: 800; font-size: 1.5rem; color: var(--primary);
+        }
+
+        .navbar-auth .navbar-brand:hover { color: var(--primary-hover); }
+
+        .lang-btn {
+            background: transparent; border: 1px solid var(--border-color);
+            color: var(--text-secondary); padding: 0.35rem 0.75rem;
+            border-radius: 6px; font-size: 0.85rem; cursor: pointer;
+            transition: all 0.2s; font-family: inherit;
+        }
+
+        .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .auth-container {
+            flex: 1; display: flex; align-items: center;
+            justify-content: center; padding: 2rem;
+        }
+
+        .auth-card {
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg); padding: 2.5rem;
+            width: 100%; max-width: 480px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .auth-card .auth-header { text-align: center; margin-bottom: 2rem; }
+
+        .auth-card .auth-header .auth-icon {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem; font-size: 1.75rem; color: #ffffff;
+        }
+
+        .auth-card .auth-header h2 {
+            font-size: 1.5rem; color: var(--text-primary); margin-bottom: 0.5rem;
+        }
+
+        .auth-card .auth-header p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .form-floating-dark .form-control {
+            background: var(--bg-input); border: 1px solid var(--border-color);
+            color: var(--text-primary); border-radius: var(--radius-sm);
+            padding: 1rem 1rem 0.5rem; height: 56px;
+            font-family: inherit; font-size: 0.95rem;
+        }
+
+        .form-floating-dark .form-control:focus {
+            background: var(--bg-input); border-color: var(--primary);
+            color: var(--text-primary); box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .form-floating-dark label { color: var(--text-secondary); font-family: inherit; }
+
+        .form-floating-dark .form-control:focus ~ label,
+        .form-floating-dark .form-control:not(:placeholder-shown) ~ label {
+            color: var(--primary);
+        }
+
+        .form-check-dark .form-check-input {
+            background-color: var(--bg-input); border-color: var(--border-color);
+        }
+
+        .form-check-dark .form-check-input:checked {
+            background-color: var(--primary); border-color: var(--primary);
+        }
+
+        .form-check-dark .form-check-label { color: var(--text-secondary); }
+
+        .btn-auth-primary {
+            width: 100%; background: var(--primary); color: #ffffff;
+            border: none; font-weight: 700; padding: 0.85rem;
+            border-radius: var(--radius-sm); font-size: 1rem;
+            transition: all 0.2s; font-family: inherit;
+        }
+
+        .btn-auth-primary:hover {
+            background: var(--primary-hover); color: #ffffff;
+            transform: translateY(-1px); box-shadow: var(--shadow-md);
+        }
+
+        .auth-divider {
+            display: flex; align-items: center;
+            margin: 1.5rem 0; color: var(--text-secondary); font-size: 0.85rem;
+        }
+
+        .auth-divider::before, .auth-divider::after {
+            content: ''; flex: 1; height: 1px; background: var(--border-color);
+        }
+
+        .auth-divider span { padding: 0 1rem; }
+
+        .auth-link { text-align: center; margin-top: 1.5rem; color: var(--text-secondary); }
+        .auth-link a { font-weight: 600; }
+
+        .footer-auth {
+            background: var(--bg-surface); border-top: 1px solid var(--border-color);
+            padding: 1.25rem 0;
+        }
+
+        .footer-auth p { color: var(--text-secondary); margin: 0; font-size: 0.85rem; text-align: center; }
+
+        [dir="ltr"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+        [dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <nav class="navbar-auth">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/images/logo/icon.svg" width="32" height="32" alt="PerfInsight logo" style="border-radius:8px;"> PerfInsight
+            </a>
+            <form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                @if (isRtl)
+                {
+                    <input type="hidden" name="culture" value="en" />
+                    <button type="submit" class="lang-btn">
+                        <i class="bi bi-globe me-1"></i> English
+                    </button>
+                }
+                else
+                {
+                    <input type="hidden" name="culture" value="ar" />
+                    <button type="submit" class="lang-btn">
+                        <i class="bi bi-globe me-1"></i> العربية
+                    </button>
+                }
+            </form>
+            <button class="header-btn" id="darkModeToggle" type="button" title="Toggle Theme" style="background:transparent;border:1px solid var(--border-color);color:var(--text-secondary);padding:0.35rem 0.7rem;border-radius:6px;cursor:pointer;font-size:1rem;">
+                <i class="bi bi-moon-stars" id="darkModeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            @RenderBody()
+        </div>
+    </div>
+
+    <footer class="footer-auth">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year PerfInsight. @SharedResource.AllRightsReserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.20.0/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/app.js"></script>
+    <script src="~/js/theme.js"></script>
+
+    <partial name="_FlashSwal" />
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

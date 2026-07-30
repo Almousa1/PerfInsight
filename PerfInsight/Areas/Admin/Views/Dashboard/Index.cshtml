@@ -1,0 +1,109 @@
+@model PerfInsight.Business.ViewModels.AdminDashboardVm
+@{
+    ViewData["Title"] = SharedResource.Dashboard;
+}
+
+<div class="dash-header">
+    <h1 class="dash-title">@SharedResource.Dashboard</h1>
+    <p class="dash-subtitle">@SharedResource.Manage @SharedResource.Employees @SharedResource.Organizations</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background: var(--primary-soft); color: var(--primary);">
+            <i class="bi bi-people-fill"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value">@Model.TotalEmployees</div>
+            <div class="stat-label">@SharedResource.Employees</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: var(--primary-soft); color: var(--primary);">
+            <i class="bi bi-building"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value">@Model.TotalOrganizations</div>
+            <div class="stat-label">@SharedResource.Organizations</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: var(--warning-soft); color: var(--warning);">
+            <i class="bi bi-clipboard-data"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value">@Model.TotalKPIs</div>
+            <div class="stat-label">@SharedResource.KPIs</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: var(--primary-soft); color: var(--primary);">
+            <i class="bi bi-check-circle"></i>
+        </div>
+        <div class="stat-content">
+            <div class="stat-value">@Model.CompletedKPIs</div>
+            <div class="stat-label">@SharedResource.Completed</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-custom">
+            <div class="card-custom-header">
+                <h3><i class="bi bi-bar-chart-line me-2" style="color: var(--primary);"></i>@SharedResource.Manage</h3>
+            </div>
+            <div class="card-custom-body">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid var(--border-color);">
+                    <div class="d-flex align-items-center gap-2">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);"></span>
+                        <span style="color: var(--text-secondary);">@SharedResource.KPIs @SharedResource.Active</span>
+                    </div>
+                    <span style="color: var(--primary); font-weight: 700; font-size: 1.1rem;">@Model.InProgressKPIs</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid var(--border-color);">
+                    <div class="d-flex align-items-center gap-2">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);"></span>
+                        <span style="color: var(--text-secondary);">@SharedResource.KPIs @SharedResource.Completed</span>
+                    </div>
+                    <span style="color: var(--primary); font-weight: 700; font-size: 1.1rem;">@Model.CompletedKPIs</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid var(--border-color);">
+                    <div class="d-flex align-items-center gap-2">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--warning);"></span>
+                        <span style="color: var(--text-secondary);">@SharedResource.Organizations @SharedResource.Approved</span>
+                    </div>
+                    <span style="color: var(--warning); font-weight: 700; font-size: 1.1rem;">@Model.ApprovedOrganizations</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted);"></span>
+                        <span style="color: var(--text-secondary);">@SharedResource.Organizations @SharedResource.Pending</span>
+                    </div>
+                    <span style="color: var(--text-muted); font-weight: 700; font-size: 1.1rem;">@Model.PendingOrganizations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom">
+            <div class="card-custom-header">
+                <h3><i class="bi bi-trophy me-2" style="color: var(--primary);"></i>@SharedResource.Organizations</h3>
+            </div>
+            <div class="card-custom-body">
+                @if (Model.TopOrganizations != null)
+                {
+                    foreach (var org in Model.TopOrganizations)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid var(--border-color);">
+                            <span style="color: var(--text-primary); font-size: 0.9rem; font-weight: 500;">@org.OrgName</span>
+                            <span class="status-badge" style="background: @(org.Approved ? "var(--primary-soft)" : "var(--primary-soft)"); color: @(org.Approved ? "var(--primary)" : "var(--primary)");">
+                                @(org.Approved ? SharedResource.Approved : SharedResource.Pending)
+                            </span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

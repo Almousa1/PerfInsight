@@ -1,0 +1,70 @@
+@model IEnumerable<PerfInsight.Business.ViewModels.EmployeeViewModel>
+@{
+    ViewData["Title"] = SharedResource.Employees;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0" style="color: var(--text-primary);">@SharedResource.Employees</h2>
+    </div>
+
+    <div class="card-custom" style="background: var(--bg-surface); border-color: var(--border-color);">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="employeesTable" class="table table-dark-custom table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>@SharedResource.EmployeeCode</th>
+                            <th>@SharedResource.Name</th>
+                            <th>@SharedResource.Department</th>
+                            <th>@SharedResource.JobTitle</th>
+                            <th>@SharedResource.Status</th>
+                            <th>@SharedResource.Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var emp in Model)
+                        {
+                            <tr>
+                                <td>@emp.EmployeeCode</td>
+                                <td>@emp.Name</td>
+                                <td>@emp.DepartmentName</td>
+                                <td>@emp.JobTitleName</td>
+                                <td>
+                                    @if (emp.IsActive)
+                                    {
+                                        <span class="badge" style="background: var(--primary-soft); color: var(--primary);">@SharedResource.Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge" style="background: var(--bg-elevated); color: var(--text-muted);">@SharedResource.Inactive</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@emp.guid" class="btn btn-sm" style="border-color: var(--primary); color: var(--primary);">
+                                        @SharedResource.Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#employeesTable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true,
+                pageLength: 10,
+                lengthMenu: [5, 10, 25, 50]
+            });
+        });
+    </script>
+}

@@ -1,0 +1,342 @@
+@using PerfInsight.Business.ViewModels
+@model OrgSignUpVm
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    Layout = null;
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var dir = currentCulture.StartsWith("ar") ? "rtl" : "ltr";
+}
+<!DOCTYPE html>
+<html lang="@currentCulture" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@SharedResource.Register - PerfInsight</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/theme.css" />
+    <link rel="icon" type="image/svg+xml" href="~/images/logo/favicon.svg" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+        <style>
+        :root {
+            --signup-bg: var(--bg-primary);
+            --signup-card: var(--bg-surface);
+            --signup-input: var(--bg-input);
+            --signup-primary: var(--primary);
+            --signup-primary-hover: var(--primary-hover);
+            --signup-text: var(--text-primary);
+            --signup-text-muted: var(--text-muted);
+            --signup-text-secondary: var(--text-secondary);
+            --signup-border: var(--border-color);
+            --signup-danger: var(--danger);
+            --signup-danger-soft: var(--danger-soft);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--signup-bg);
+            color: var(--signup-text);
+            font-family: 'Cairo', 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .signup-card {
+            background: var(--signup-card);
+            border: 1px solid var(--signup-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-logo .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--signup-primary), var(--signup-primary-hover));
+            border-radius: var(--radius-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .brand-logo .logo-icon i {
+            font-size: 26px;
+            color: #ffffff;
+        }
+
+        .brand-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--signup-primary);
+        }
+
+        .brand-logo p {
+            color: var(--signup-text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .form-label {
+            color: var(--signup-text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            background: var(--signup-input);
+            border: 1px solid var(--signup-border);
+            color: var(--signup-text);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 15px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: var(--signup-input);
+            border-color: var(--signup-primary);
+            color: var(--signup-text);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .form-control::placeholder {
+            color: var(--signup-text-muted);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%238888aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 14px;
+        }
+
+        [dir="rtl"] .form-select {
+            background-position: left 12px center;
+        }
+
+        .form-select option {
+            background: var(--signup-card);
+            color: var(--signup-text);
+        }
+
+        .logo-upload-area {
+            border: 2px dashed var(--signup-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s, background 0.3s;
+            position: relative;
+        }
+
+        .logo-upload-area:hover {
+            border-color: var(--signup-primary);
+            background: var(--primary-soft);
+        }
+
+        .logo-upload-area i {
+            font-size: 32px;
+            color: var(--signup-text-muted);
+            margin-bottom: 8px;
+        }
+
+        .logo-upload-area p {
+            color: var(--signup-text-muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .logo-upload-area input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .logo-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            border: 1px solid var(--signup-border);
+            display: none;
+            margin: 0 auto 12px;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--signup-primary), var(--signup-primary-hover));
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+            color: #ffffff;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--signup-border);
+            margin: 28px 0;
+        }
+
+        .section-title {
+            color: var(--signup-primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .validation-summary-errors {
+            background: var(--signup-danger-soft);
+            border: 1px solid var(--signup-danger);
+            color: var(--signup-danger);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .text-danger {
+            color: var(--signup-danger) !important;
+            font-size: 12px;
+        }
+
+        [dir="ltr"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+        [dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <div class="brand-logo">
+            <img src="~/images/logo/icon.svg" width="56" height="56" alt="PerfInsight logo" style="border-radius:12px;">
+            <h1>PerfInsight</h1>
+            <p>@SharedResource.RegisterYourOrganization</p>
+        </div>
+
+        <form asp-area="Auth" asp-controller="SignUp" asp-action="Index" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+            <div class="section-title">
+                <i class="fas fa-building me-2"></i>@SharedResource.OrganizationDetailsSection
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OrgName" class="form-label">@SharedResource.OrganizationNameEnglish</label>
+                <input asp-for="OrgName" class="form-control" placeholder="@SharedResource.EnterOrganizationName" />
+                <span asp-validation-for="OrgName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="OrgNameAr" class="form-label">@SharedResource.OrganizationNameAr</label>
+                <input asp-for="OrgNameAr" class="form-control" placeholder="@SharedResource.EnterArabicName" dir="rtl" />
+                <span asp-validation-for="OrgNameAr" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="BusinessNumber" class="form-label">@SharedResource.BusinessNumber</label>
+                    <input asp-for="BusinessNumber" class="form-control" placeholder="@SharedResource.CRNumber" />
+                    <span asp-validation-for="BusinessNumber" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Industry" class="form-label">@SharedResource.Industry</label>
+                    <select asp-for="Industry" class="form-select">
+                        <option value="">@SharedResource.SelectIndustry</option>
+                        <option value="Technology">@SharedResource.Technology</option>
+                        <option value="Healthcare">@SharedResource.Healthcare</option>
+                        <option value="Education">@SharedResource.Education</option>
+                        <option value="Finance">@SharedResource.Finance</option>
+                        <option value="Manufacturing">@SharedResource.Manufacturing</option>
+                        <option value="Retail">@SharedResource.Retail</option>
+                        <option value="Government">@SharedResource.Government</option>
+                        <option value="Other">@SharedResource.Other</option>
+                    </select>
+                    <span asp-validation-for="Industry" class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="section-divider" />
+
+            <div class="section-title">
+                <i class="fas fa-info-circle me-2"></i>@SharedResource.AdditionalInformation
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label">@SharedResource.Address</label>
+                <input asp-for="Address" class="form-control" placeholder="@SharedResource.EnterAddress" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Website" class="form-label">@SharedResource.Website</label>
+                <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+                <span asp-validation-for="Website" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">@SharedResource.OrganizationLogo</label>
+                <img id="logoPreview" class="logo-preview" alt="Logo Preview" />
+                <div class="logo-upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt d-block"></i>
+                    <p>@SharedResource.ClickOrDragToUploadLogo</p>
+                    <p class="mt-1" style="font-size:11px; color: var(--text-muted);">@SharedResource.PNGJPGMax2MB</p>
+                    <input type="file" name="LogoFile" id="logoFile" accept="image/png,image/jpeg,image/jpg" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-register">
+                <i class="fas fa-paper-plane me-2"></i>@SharedResource.Register
+            </button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/theme.js"></script>
+    <script>
+        document.getElementById('logoFile').addEventListener('change', function (e) {
+            var file = e.target.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    var preview = document.getElementById('logoPreview');
+                    preview.src = ev.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
